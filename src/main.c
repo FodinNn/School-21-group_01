@@ -1,6 +1,8 @@
 #include<stdio.h>
+#include "../include/scene.h"
 
 int main() {
-    printf("HEllo");
+    request_animation_frame();
+
     return 0;
 }

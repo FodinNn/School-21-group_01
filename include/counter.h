@@ -25,9 +25,4 @@ int counter_is_max(const Counter *c);
 // Сбросить счетчик в 0
 void counter_reset(Counter *c);
 
-// Отрисовка двух счетчиков
-void counter_draw_both(const Counter *c1, const Counter *c2, 
-                       const char *name1, const char *name2, 
-                       int half_width);
-
 #endif

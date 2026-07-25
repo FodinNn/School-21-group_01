@@ -1,6 +1,7 @@
 #include "../include/scene.h"
 
 int main() {
-    request_animation_frame();
+    init();
+    
     return 0;
 }

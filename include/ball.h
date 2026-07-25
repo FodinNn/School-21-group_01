@@ -4,8 +4,8 @@
 typedef struct Ball {
     float pos_x;
     float pos_y;
-    int ball_width;
-    int ball_height;
+    float dir_x;
+    float dir_y;
     double speed;
 } Ball;
 

@@ -32,7 +32,7 @@ void draw() {
             draw_board(*board_2, j, i);
 
             if (j == (int)round(ball->pos_x) && i == (int)round(ball->pos_y)) {
-                printf("@");
+                printf("🟠");
             }
             
             j == 8 
@@ -44,7 +44,7 @@ void draw() {
     }
 }
 
-void request_animation_frame() {
+void init() {
     Board* board_1 = get_board_1();
     Board* board_2 = get_board_2();
 

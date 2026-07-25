@@ -48,14 +48,15 @@ void init() {
     Board* board_1 = get_board_1();
     Board* board_2 = get_board_2();
 
-    Ball* ball = get_ball();
-
     while (1) {
         int ch = getch_unix(); 
 
-        move_ball(ball, 1);
+        move_ball();
         move_board(board_1, ch);
         move_board(board_2, ch);
+
+        validate_collisions(board_1);
+        validate_collisions(board_2);
         
         draw();
         flush_scene();

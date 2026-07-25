@@ -1,6 +1,8 @@
 #ifndef BALL_H
 #define BALL_H
 
+#include "board.h"
+
 typedef struct Ball {
     float pos_x;
     float pos_y;
@@ -10,6 +12,8 @@ typedef struct Ball {
 } Ball;
 
 Ball* get_ball();
-void move_ball(Ball* ball, int direction);
+
+void move_ball();
+void validate_collisions(Board* board);
 
 #endif

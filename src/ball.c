@@ -1,4 +1,8 @@
+#include<math.h>
+#include <stdbool.h>
+
 #include "../include/ball.h"
+#include "../include/board.h"
 
 Ball ball = { 8, 20, 1, 1, 0.06 };
 
@@ -6,7 +10,35 @@ Ball* get_ball() {
     return &ball;
 }
 
-void move_ball(Ball* ball, int direction) {
-    ball->pos_x += ball->dir_x * direction * ball->speed;
-    ball->pos_y += ball->dir_y * direction * ball->speed;
+void move_ball() {
+    ball.pos_x += ball.dir_x * ball.speed;
+    ball.pos_y += ball.dir_y * ball.speed;
+}
+
+void validate_collisions(Board* board) {
+    int bx = (int)round(ball.pos_x);
+    int by = (int)round(ball.pos_y);
+    
+    int left   = board->pos_x;
+    int right  = board->pos_x + board->board_width - 1;
+    int top    = board->pos_y;
+    int bottom = board->pos_y + board->board_height - 1;
+    
+    bool inside_x = (bx >= left && bx <= right);
+    bool inside_y = (by >= top && by <= bottom);
+    
+    if (!inside_x || !inside_y) return;
+    
+    bool hit_left   = (bx == left);
+    bool hit_right  = (bx == right);
+    bool hit_top    = (by == top);
+    bool hit_bottom = (by == bottom);
+    
+    if (hit_left || hit_right) {
+        ball.dir_x = -ball.dir_x;
+    }
+    
+    if (hit_top || hit_bottom) {
+        ball.dir_y = -ball.dir_y;
+    }
 }

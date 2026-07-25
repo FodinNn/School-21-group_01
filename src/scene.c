@@ -1,35 +1,65 @@
 #include <stdio.h>
+#include <math.h>
+#include <unistd.h>
+
 #include "../include/scene.h"
+#include "../include/board.h"
+#include "../include/ball.h"
 
 void flush_scene() { printf("\033[2J\033[H"); }
 
-void draw() {
-    const int MAP_WIDTH = 40;
-    const int MAP_HEIGHT = 15;
+void draw_board(Board board, int pos_x, int pos_y) {
+    if (
+        (pos_x < board.pos_x + board.board_width && pos_x >= board.pos_x) && 
+        (pos_y < board.board_height + board.pos_y && pos_y >= board.pos_y)
+    ) {
+        printf("🟨");
+    }
+}
 
-    for (int i = 0; i <= MAP_WIDTH; i++) {
-        for (int j = 0; j <= MAP_HEIGHT; j++) {
-            j == 7 
-                ? printf("|\t") 
+void draw() {
+    const int MAP_WIDTH = 16;
+    const int MAP_HEIGHT = 40;
+
+    Board* board_1 = get_board_1();
+    Board* board_2 = get_board_2();
+
+    Ball* ball = get_ball();
+    
+    for (int i = 0; i <= MAP_HEIGHT; i++) {
+        for (int j = 0; j <= MAP_WIDTH; j++) {
+            draw_board(*board_1, j, i);
+            draw_board(*board_2, j, i);
+
+            if (j == (int)round(ball->pos_x) && i == (int)round(ball->pos_y)) {
+                printf("@");
+            }
+            
+            j == 8 
+                ? printf("|\t")
                 : printf("\t");
         }
-
+        
         printf("\n");
     }
 }
 
 void request_animation_frame() {
-    const int FRAME_RATE = 4000000;
-    int current_frame = 0;
+    Board* board_1 = get_board_1();
+    Board* board_2 = get_board_2();
 
-    while (1 == 1) {
-        current_frame++;
+    Ball* ball = get_ball();
 
-        if (current_frame == FRAME_RATE) {
-            draw();
-            flush_scene();
+    while (1) {
+        int ch = getch_unix(); 
 
-            current_frame = 0;
-        }
+        move_ball(ball, 1);
+        move_board(board_1, ch);
+        move_board(board_2, ch);
+        
+        draw();
+        flush_scene();
+
+        usleep(30000);
     }
 }

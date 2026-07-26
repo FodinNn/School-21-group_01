@@ -1,9 +1,11 @@
 #include<math.h>
 #include <stdbool.h>
+#include <unistd.h>
 
 #include "../include/ball.h"
 #include "../include/board.h"
 #include "../include/scene.h"
+#include "../include/counter.h"
 
 void move_ball(Ball* ball) {
     ball->pos_x += ball->dir_x * ball->speed;
@@ -48,6 +50,18 @@ void validate_collisions(Board* board, Ball* ball) {
     }
 }
 
-// 4) запретить доскам выходить за границы
-// 5) добавить счетчик
+void check_borders(Ball* ball, Counter* counter_1, Counter* counter_2) {
+    if (ball->pos_x <= 0) {
+        ball->pos_x = (float)MAP_WIDTH / 2;
+        ball->pos_y = (float)MAP_HEIGHT / 2;
+
+        counter_increment(counter_2);
+    } else if (ball->pos_x >= MAP_WIDTH) {
+        ball->pos_x = (float)MAP_WIDTH / 2;
+        ball->pos_y = (float)MAP_HEIGHT / 2;
+        
+        counter_increment(counter_1);
+    }
+}
+
 // 6) отрефакторить, clang, makefile, cpp

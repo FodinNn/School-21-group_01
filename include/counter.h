@@ -2,17 +2,12 @@
 #define COUNTER_H
 
 typedef struct {
-    int hits;
-    int max_hits;
+    int count;
+    int max_count;
+    int pos_x;
+    int pos_y;
 } Counter;
 
-void counter_init(Counter *c, int max_hits);
-void counter_increment(Counter *c);
-
-int counter_get_hits(const Counter *c);
-int counter_get_max_hits(const Counter *c);
-int counter_is_max(const Counter *c);
-
-void counter_reset(Counter *c);
+void counter_increment(Counter* counter);
 
 #endif

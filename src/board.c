@@ -4,6 +4,7 @@
 #include <sys/select.h>
 
 #include "../include/board.h"
+#include "../include/scene.h"
 
 int getch_unix(void) {
     struct termios oldt, newt;
@@ -37,7 +38,7 @@ int getch_unix(void) {
 void move_board(Board* board, int pressed_key) {
     if (pressed_key == -1) return;
 
-    if (pressed_key == board->move_up_key && (board->pos_y + board->board_height) < 40) {
+    if (pressed_key == board->move_up_key && (board->pos_y + board->board_height) < MAP_HEIGHT) {
         board->pos_y++;
     }  else if (pressed_key == board->move_down_key && board->pos_y > 0) {
         board->pos_y--;

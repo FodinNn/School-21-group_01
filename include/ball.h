@@ -11,9 +11,7 @@ typedef struct Ball {
     double speed;
 } Ball;
 
-Ball* get_ball();
-
-void move_ball();
-void validate_collisions(Board* board);
+void move_ball(Ball* ball);
+void validate_collisions(Board* board, Ball* ball);
 
 #endif

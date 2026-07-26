@@ -5,17 +5,6 @@
 
 #include "../include/board.h"
 
-Board board_1 = { 0, 20, 1, 8, 'a', 'z' };
-Board board_2 = { 16, 20, 1, 8, 'k', 'm' };
-
-Board* get_board_1() {
-    return &board_1;
-}
-
-Board* get_board_2() {
-    return &board_2;
-}
-
 int getch_unix(void) {
     struct termios oldt, newt;
     int ch = -1;

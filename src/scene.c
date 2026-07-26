@@ -17,25 +17,25 @@ void draw_board(Board board, int pos_x, int pos_y) {
     }
 }
 
-void draw() {
-    const int MAP_WIDTH = 16;
-    const int MAP_HEIGHT = 40;
+void draw_ball(Ball ball, int pos_x, int pos_y) {
+    if (
+        pos_x == (int)round(ball.pos_x) && 
+        pos_y == (int)round(ball.pos_y)
+    ) {
+        printf("🟠");
+    }
+}
 
-    Board* board_1 = get_board_1();
-    Board* board_2 = get_board_2();
+void draw(Board board_1, Board board_2, Ball ball) {
+    const int MAP_VERTICAL_CENTER = MAP_WIDTH / 2;
 
-    Ball* ball = get_ball();
-    
     for (int i = 0; i <= MAP_HEIGHT; i++) {
         for (int j = 0; j <= MAP_WIDTH; j++) {
-            draw_board(*board_1, j, i);
-            draw_board(*board_2, j, i);
-
-            if (j == (int)round(ball->pos_x) && i == (int)round(ball->pos_y)) {
-                printf("🟠");
-            }
+            draw_board(board_1, j, i);
+            draw_board(board_2, j, i);
+            draw_ball(ball, j, i);
             
-            j == 8 
+            j == MAP_VERTICAL_CENTER 
                 ? printf("|\t")
                 : printf("\t");
         }
@@ -44,21 +44,18 @@ void draw() {
     }
 }
 
-void init() {
-    Board* board_1 = get_board_1();
-    Board* board_2 = get_board_2();
-
+void init(Board* board_1, Board* board_2, Ball* ball) {
     while (1) {
         int ch = getch_unix(); 
 
-        move_ball();
+        move_ball(ball);
         move_board(board_1, ch);
         move_board(board_2, ch);
 
-        validate_collisions(board_1);
-        validate_collisions(board_2);
+        validate_collisions(board_1, ball);
+        validate_collisions(board_2, ball);
         
-        draw();
+        draw(*board_1, *board_2, *ball);
         flush_scene();
 
         usleep(10000);

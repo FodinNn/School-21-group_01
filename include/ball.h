@@ -1,8 +1,8 @@
 #ifndef BALL_H
 #define BALL_H
 
-#include "board.h"
 #include "../include/counter.h"
+#include "board.h"
 
 typedef struct Ball {
     float pos_x;

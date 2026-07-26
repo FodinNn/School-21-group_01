@@ -61,6 +61,6 @@ void init() {
         draw();
         flush_scene();
 
-        usleep(30000);
+        usleep(10000);
     }
 }

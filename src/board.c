@@ -5,8 +5,8 @@
 
 #include "../include/board.h"
 
-Board board_1 = { 0, 20, 1, 8, 'A', 'Z' };
-Board board_2 = { 16, 20, 1, 8, 'K', 'M' };
+Board board_1 = { 0, 20, 1, 8, 'a', 'z' };
+Board board_2 = { 16, 20, 1, 8, 'k', 'm' };
 
 Board* get_board_1() {
     return &board_1;

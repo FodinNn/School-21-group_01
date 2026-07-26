@@ -4,7 +4,7 @@
 #include "../include/ball.h"
 #include "../include/board.h"
 
-Ball ball = { 8, 20, 1, 1, 0.06 };
+Ball ball = { 8, 20, 1, 1, 0.05 };
 
 Ball* get_ball() {
     return &ball;
@@ -26,6 +26,16 @@ void validate_collisions(Board* board) {
     
     bool inside_x = (bx >= left && bx <= right);
     bool inside_y = (by >= top && by <= bottom);
+
+    if (by <= 0 && ball.dir_y < 0) {
+        ball.dir_y = -ball.dir_y;
+        ball.pos_y = 1;
+    }
+    
+    if (by >= 40 && ball.dir_y > 0) {
+        ball.dir_y = -ball.dir_y;
+        ball.pos_y = 39;
+    }
     
     if (!inside_x || !inside_y) return;
     
@@ -42,3 +52,9 @@ void validate_collisions(Board* board) {
         ball.dir_y = -ball.dir_y;
     }
 }
+
+// 1) Поправить validate collisions 
+// 2) Отреафкторить код
+// 4) запретить доскам выходить за границы
+// 5) добавить счетчик
+// 6) отрефакторить, clang, makefile, cpp

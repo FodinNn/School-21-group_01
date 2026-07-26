@@ -37,9 +37,9 @@ int getch_unix(void) {
 void move_board(Board* board, int pressed_key) {
     if (pressed_key == -1) return;
 
-    if (pressed_key == board->move_up_key) {
+    if (pressed_key == board->move_up_key && (board->pos_y + board->board_height) < 40) {
         board->pos_y++;
-    }  else if (pressed_key == board->move_down_key) {
+    }  else if (pressed_key == board->move_down_key && board->pos_y > 0) {
         board->pos_y--;
     }
 }
